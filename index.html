@@ -17,6 +17,8 @@
     --teal-light:#e0f5f7;
     --red:#dc2626;
     --red-light:#fdecec;
+    --amber:#b06a00;
+    --amber-light:#fff4e0;
     --ink:#16232f;
     --muted:#6b7684;
     --border:#e6e9ee;
@@ -48,6 +50,14 @@
   .nav-item svg{width:17px; height:17px; opacity:.65;}
   .nav-item.active{background:var(--green-light); color:var(--green-dark); cursor:default;}
   .nav-item.active svg{opacity:1;}
+  .nav-item.clickable{cursor:pointer;}
+  .nav-item.clickable:hover:not(.active){background:#f4f5f7; color:#5b6572;}
+  .nav-item.clickable:hover:not(.active) svg{opacity:.85;}
+  .nav-item .nav-label{overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .nav-item .info-icon{margin-left:0;}
+
+  .page{display:none;}
+  .page.active{display:block;}
 
   /* Main */
   .main{flex:1; min-width:0; padding:26px 34px 60px 34px;}
@@ -166,6 +176,100 @@
     padding:15px 20px; font-size:13px; color:#1c4d3a; line-height:1.55;
   }
   .callout b{color:var(--green-dark);}
+
+  /* ===================== Supplier Orders module ===================== */
+
+  .status-badge{
+    display:inline-flex; align-items:center; font-size:11px; font-weight:700; padding:4px 10px;
+    border-radius:20px; letter-spacing:.02em; white-space:nowrap;
+  }
+  .status-fully{background:var(--green-light); color:var(--green-dark);}
+  .status-transit{background:var(--blue-light); color:var(--blue);}
+  .status-partial{background:var(--amber-light); color:var(--amber);}
+
+  .so-tabs{display:flex; align-items:center; gap:4px; background:#fff; border:1px solid var(--border); border-radius:12px; padding:5px; margin-bottom:20px; width:fit-content;}
+  .so-tab{
+    display:flex; align-items:center; gap:8px; padding:9px 16px; border-radius:9px; border:none; background:none;
+    font-size:13.5px; font-weight:600; color:#8892a0; cursor:pointer; font-family:inherit;
+  }
+  .so-tab svg{width:15px; height:15px; opacity:.7;}
+  .so-tab.active{background:#f7f8fa; color:var(--ink); border:1px solid var(--border);}
+  .so-tab.active svg{opacity:1;}
+  .so-tab-panel{display:none;}
+  .so-tab-panel.active{display:block;}
+  .so-empty{
+    background:#fff; border:1px solid var(--border); border-radius:14px; padding:60px 22px; text-align:center;
+  }
+  .so-empty svg{width:34px; height:34px; stroke:#c7ccd3; margin-bottom:14px;}
+  .so-empty h3{margin:0 0 6px 0; font-size:15px; color:#2a333d;}
+  .so-empty p{margin:0; font-size:13px; color:#9aa2ad;}
+
+  .supplier-list{display:flex; flex-direction:column; gap:10px;}
+  .supplier-card{border:1px solid var(--border); border-radius:12px; overflow:hidden;}
+  .supplier-card-head{
+    display:flex; align-items:center; justify-content:space-between; padding:14px 18px;
+    cursor:pointer; background:#fff; user-select:none;
+  }
+  .supplier-card-head:hover{background:#fbfbfc;}
+  .supplier-name-wrap{display:flex; align-items:center;}
+  .supplier-name{font-weight:700; font-size:14px; color:#2a333d;}
+  .supplier-count{font-size:11.5px; color:#9aa2ad; font-weight:600; margin-left:10px;}
+  .supplier-chevron{width:16px; height:16px; stroke:#9aa2ad; transition:transform .15s; flex-shrink:0;}
+  .supplier-card.open .supplier-chevron{transform:rotate(180deg);}
+  .supplier-items{display:none; background:#fbfbfc; border-top:1px solid var(--border);}
+  .supplier-card.open .supplier-items{display:block;}
+  .supplier-items ul{margin:0; padding:12px 22px 14px 40px; list-style:disc; color:#495260; font-size:13.5px; line-height:1.9;}
+
+  .order-row{cursor:pointer;}
+  .order-row:hover td{background:#fbfbfc;}
+  .order-num{display:flex; align-items:center; font-weight:700; color:var(--ink);}
+  .order-chevron{width:14px; height:14px; margin-right:8px; stroke:#9aa2ad; transition:transform .15s; flex-shrink:0;}
+  .order-row.open .order-chevron{transform:rotate(90deg);}
+  .order-detail-row.hidden{display:none;}
+  .order-detail-row td{padding:0; border-bottom:1px solid #f1f2f5;}
+  .order-detail{padding:18px 22px 22px 22px; background:#fbfbfc;}
+
+  .detail-table{width:100%; border-collapse:collapse; font-size:13px; margin-bottom:14px; background:#fff; border:1px solid var(--border); border-radius:10px; overflow:hidden;}
+  .detail-table th{text-align:left; font-size:10px; letter-spacing:.04em; text-transform:uppercase; color:#9aa2ad; padding:9px 14px; background:#f7f8fa; border-bottom:1px solid var(--border);}
+  .detail-table td{padding:10px 14px; border-bottom:1px solid #f1f2f5; color:#2a333d;}
+  .detail-table tr:last-child td{border-bottom:none;}
+  .detail-table td.num, .detail-table th.num{text-align:right;}
+
+  .price-tag{font-size:10px; font-weight:700; padding:2px 8px; border-radius:20px; margin-left:8px; white-space:nowrap;}
+  .price-tag.changed{background:var(--amber-light); color:var(--amber);}
+  .price-tag.unchanged{background:#eef0f3; color:#6b7684;}
+
+  .status-history-toggle{
+    font-size:12px; font-weight:600; color:var(--green-dark); background:none; border:none;
+    cursor:pointer; padding:0; display:inline-flex; align-items:center; gap:5px; margin-top:2px;
+  }
+  .status-history{display:none; margin-top:12px; padding:14px 16px; background:#fff; border:1px solid var(--border); border-radius:10px; overflow-x:auto;}
+  .status-history.open{display:block;}
+  .status-steps{display:flex; align-items:flex-start; gap:0; min-width:max-content;}
+  .status-step{display:flex; flex-direction:column; align-items:center; font-size:11px; color:#495260; width:108px; flex-shrink:0;}
+  .status-step .dot{width:10px; height:10px; border-radius:50%; background:var(--green); margin-bottom:6px;}
+  .status-step .lbl{font-weight:700; color:#2a333d; text-align:center;}
+  .status-step .dt{color:#9aa2ad; margin-top:2px;}
+  .status-arrow{color:#c7ccd3; font-size:15px; padding-top:2px; flex-shrink:0;}
+
+  .flow-row{display:flex; align-items:center; flex-wrap:wrap; gap:8px; font-size:13px; font-weight:600; color:#2a333d;}
+  .flow-step{background:#f7f8fa; border:1px solid var(--border); border-radius:20px; padding:8px 16px;}
+  .flow-arrow{color:#9aa2ad; font-size:15px;}
+
+  .metric-grid{display:grid; grid-template-columns:repeat(5,1fr); gap:14px;}
+  .metric-tile{border:1px solid var(--border); border-radius:12px; padding:14px 16px; background:#fff;}
+  .metric-label{font-size:10.5px; font-weight:700; color:#9aa2ad; letter-spacing:.03em; display:flex; align-items:center; margin-bottom:8px; text-transform:uppercase;}
+  .metric-value{font-size:19px; font-weight:800; color:#2a333d;}
+  @media(max-width:1300px){ .metric-grid{grid-template-columns:repeat(2,1fr);} }
+
+  .rule-callout{
+    background:var(--blue-light); border:1px solid #cfe1fb; border-radius:12px; padding:15px 20px;
+    font-size:13px; color:#1d3a5f; line-height:1.55; margin-bottom:0;
+  }
+  .rule-callout b{color:var(--blue);}
+
+  .disclaimer{margin-bottom:20px; padding:16px 20px; background:#fbfbfc; border:1px solid var(--border); border-left:4px solid var(--ink); border-radius:12px; font-size:14px; color:var(--ink); line-height:1.65; font-weight:500;}
+  .disclaimer b{color:var(--ink); font-weight:800;}
 </style>
 </head>
 <body>
@@ -176,20 +280,20 @@
       <img src="Inservio Home logo - png format (1).png" alt="Inservio Home">
     </div>
     <nav class="nav">
-      <div class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Dashboard</div>
-      <div class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg>Inventory</div>
-      <div class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h2l2.6 12.6a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 2-1.6L21 7H6"/></svg>Dispatched Items</div>
-      <div class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.3 3.9L2 18a1.5 1.5 0 0 0 1.3 2.2h17.4A1.5 1.5 0 0 0 22 18L13.7 3.9a1.6 1.6 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 16.2h.01"/></svg>Faulty Items</div>
-      <div class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="6" width="15" height="12" rx="1.5"/><path d="M16 10h4l3 3.5V18h-7z"/><circle cx="6" cy="19.5" r="1.6"/><circle cx="18" cy="19.5" r="1.6"/></svg>Suppliers &amp; Orders</div>
-      <div class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 3 6.5v9L12 20l9-4.5v-9z"/><path d="M3 6.5 12 11l9-4.5"/><path d="M12 11v9"/></svg>Shipper Manager</div>
-      <div class="nav-item active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="6"/><rect x="12.5" y="8" width="3" height="10"/><rect x="18" y="5" width="3" height="13"/></svg>Reports</div>
-      <div class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Settings</div>
+      <div class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span class="nav-label">Dashboard</span><span class="info-icon" tabindex="0">i<span class="info-pop">Not available for this demo.</span></span></div>
+      <div class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg><span class="nav-label">Inventory</span><span class="info-icon" tabindex="0">i<span class="info-pop">Not available for this demo.</span></span></div>
+      <div class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h2l2.6 12.6a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 2-1.6L21 7H6"/></svg><span class="nav-label">Dispatched Items</span><span class="info-icon" tabindex="0">i<span class="info-pop">Not available for this demo.</span></span></div>
+      <div class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.3 3.9L2 18a1.5 1.5 0 0 0 1.3 2.2h17.4A1.5 1.5 0 0 0 22 18L13.7 3.9a1.6 1.6 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 16.2h.01"/></svg><span class="nav-label">Faulty Items</span><span class="info-icon" tabindex="0">i<span class="info-pop">Not available for this demo.</span></span></div>
+      <div class="nav-item clickable" id="navSupplierOrders"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="6" width="15" height="12" rx="1.5"/><path d="M16 10h4l3 3.5V18h-7z"/><circle cx="6" cy="19.5" r="1.6"/><circle cx="18" cy="19.5" r="1.6"/></svg><span class="nav-label">Supplier Orders</span></div>
+      <div class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 3 6.5v9L12 20l9-4.5v-9z"/><path d="M3 6.5 12 11l9-4.5"/><path d="M12 11v9"/></svg><span class="nav-label">Shipper Manager</span><span class="info-icon" tabindex="0">i<span class="info-pop">Not available for this demo.</span></span></div>
+      <div class="nav-item active clickable" id="navReports"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="6"/><rect x="12.5" y="8" width="3" height="10"/><rect x="18" y="5" width="3" height="13"/></svg><span class="nav-label">Reports</span></div>
+      <div class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span class="nav-label">Settings</span><span class="info-icon" tabindex="0">i<span class="info-pop">Not available for this demo.</span></span></div>
     </nav>
   </aside>
 
   <main class="main">
     <div class="topbar">
-      <h1>Reports</h1>
+      <h1 id="pageTitle">Reports</h1>
       <div class="admin-pill">
         <div class="admin-avatar">M</div>
         <div>
@@ -198,6 +302,12 @@
         </div>
       </div>
     </div>
+
+    <div class="disclaimer">
+      <b>Demonstration only.</b> All suppliers, orders, quantities, prices and dates shown throughout this application are illustrative mock data and do not represent real Inservio Home records. This UI is a visual and functional demonstration — the final production UI may differ, and the underlying demo code is not representative of the production application's codebase. The final system is more complete and will be refined according to confirmed Finance and business requirements.
+    </div>
+
+    <div class="page active" id="page-reports">
 
     <div class="intro-card">
       <span class="pill">REPORTS</span>
@@ -337,6 +447,198 @@
       </div>
 
       <div class="spark" id="spark"></div>
+    </div>
+
+    </div>
+    <!-- /page-reports -->
+
+    <div class="page" id="page-supplier-orders">
+
+      <div class="intro-card">
+        <span class="pill">SUPPLIER ORDERS</span>
+        <p>Supplier purchasing history, order status, received quantities and purchase-price changes — for Finance and management review.</p>
+      </div>
+
+      <div class="so-tabs">
+        <button class="so-tab active" id="soTabBtnSuppliers" data-tab="suppliers">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+          Suppliers
+        </button>
+        <button class="so-tab" id="soTabBtnOrders" data-tab="orders">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg>
+          Orders
+        </button>
+        <button class="so-tab" id="soTabBtnHistory" data-tab="history">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+          Order History
+        </button>
+      </div>
+
+      <div class="so-tab-panel active" id="soTabSuppliers">
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Packaging Suppliers
+              <span class="info-icon" tabindex="0">i<span class="info-pop">Items shown are illustrative supplier relationships for demonstration purposes.</span></span>
+            </h3>
+            <div class="panel-sub">Expand a supplier to see the packaging items sourced from them</div>
+          </div>
+          <div class="supplier-list" id="supplierList"></div>
+        </div>
+      </div>
+
+      <div class="so-tab-panel" id="soTabOrders">
+        <div class="so-empty">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg>
+          <h3>Not available for this demo</h3>
+          <p>Creating and editing live supplier orders is outside the scope of this demonstration.</p>
+        </div>
+      </div>
+
+      <div class="so-tab-panel" id="soTabHistory">
+
+      <div class="section-head">
+        <h2>Supplier Order History</h2>
+      </div>
+
+      <div class="table-card">
+        <div class="table-toolbar">
+          <div>
+            <h3>Supplier Order History</h3>
+            <div class="panel-sub">Click an order to view line-item detail, receiving progress and price history</div>
+          </div>
+          <div class="toolbar-actions">
+            <button class="export-btn" id="soExportExcelBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v13"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/></svg>
+              <span class="btn-label">Export Excel</span>
+            </button>
+            <span class="info-icon" tabindex="0">i<span class="info-pop">Exports every supplier order line — order, supplier, dates, status, quantities and prices — to Excel.</span></span>
+            <button class="export-btn" id="soExportCsvBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v13"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/></svg>
+              <span class="btn-label">Export CSV</span>
+            </button>
+            <span class="info-icon" tabindex="0">i<span class="info-pop">Exports every supplier order line as a standard CSV file, compatible with Excel and other spreadsheet software.</span></span>
+          </div>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Order Number</th>
+              <th>Supplier</th>
+              <th>Order Date</th>
+              <th>Expected Delivery</th>
+              <th>Status
+                <span class="info-icon" tabindex="0">i<span class="info-pop">Order Status: Draft, Submitted, Approved, Ordered, Partially Received or Fully Received. Illustrative only.</span></span>
+              </th>
+              <th class="num">Items</th>
+              <th class="num">Total Order Value</th>
+            </tr>
+          </thead>
+          <tbody id="orderTableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="section-head">
+        <h2>Purchase Price History</h2>
+      </div>
+
+      <div class="table-card">
+        <div class="table-toolbar">
+          <div>
+            <h3>Purchase Price History</h3>
+            <div class="panel-sub">Previous and new purchase price per supplier item, by supplier order</div>
+          </div>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Packaging Material Description</th>
+              <th>Supplier</th>
+              <th>Order Number</th>
+              <th class="num">Previous Purchase Price
+                <span class="info-icon" tabindex="0">i<span class="info-pop">Purchase Price: the unit price recorded on the supplier order line for this item.</span></span>
+              </th>
+              <th class="num">New Purchase Price</th>
+              <th>Effective Date
+                <span class="info-icon" tabindex="0">i<span class="info-pop">Effective Date: from this date, new receipts of this item are recorded at the New Purchase Price. Weighted Average Cost is then recalculated by blending it with the quantity and price already on hand — existing stock is not instantly revalued.</span></span>
+              </th>
+              <th class="num">Weighted Average Cost
+                <span class="info-icon" tabindex="0">i<span class="info-pop">Weighted Average Cost blends the quantity and price already on hand with the quantity just received at the New Purchase Price. It is the value used for inventory valuation — not the Purchase Price itself.</span></span>
+              </th>
+              <th>Change</th>
+            </tr>
+          </thead>
+          <tbody id="priceHistoryBody"></tbody>
+        </table>
+      </div>
+
+      <div class="section-head">
+        <h2>Costing &amp; Inventory Valuation</h2>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h3>Price Change Example — Packaging Material A</h3>
+          <div class="panel-sub">Supplier: Pacific Packaging Solutions · Order SO-1043</div>
+        </div>
+        <div class="metric-grid">
+          <div class="metric-tile">
+            <div class="metric-label">Previous Purchase Price</div>
+            <div class="metric-value">$2.40</div>
+          </div>
+          <div class="metric-tile">
+            <div class="metric-label">New Purchase Price</div>
+            <div class="metric-value" style="color:var(--amber);">$2.80</div>
+          </div>
+          <div class="metric-tile">
+            <div class="metric-label">Effective Date
+              <span class="info-icon" tabindex="0">i<span class="info-pop">Effective Date: from this date, new receipts of this item are recorded at the New Purchase Price. Weighted Average Cost is then recalculated by blending it with the quantity and price already on hand — existing stock is not instantly revalued.</span></span>
+            </div>
+            <div class="metric-value">20 Aug 2026</div>
+          </div>
+          <div class="metric-tile">
+            <div class="metric-label">Last Purchase Price
+              <span class="info-icon" tabindex="0">i<span class="info-pop">Last Purchase Price: the price from the most recently received inventory — not the negotiated supplier price.</span></span>
+            </div>
+            <div class="metric-value">$2.80</div>
+          </div>
+          <div class="metric-tile">
+            <div class="metric-label">Weighted Average Cost
+              <span class="info-icon" tabindex="0">i<span class="info-pop">Weighted Average Cost is used for inventory valuation. Supplier purchase-price changes and effective dates are tracked separately and do not directly replace the inventory valuation method.</span></span>
+            </div>
+            <div class="metric-value" style="color:var(--green-dark);">$2.55</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="rule-callout">
+          <b>Important costing rule —</b> a new Purchase Price and its Effective Date do not automatically become the inventory valuation price. Inventory valuation uses <b>Weighted Average Cost</b> as the operational valuation source; the purchase-price schedule and inventory valuation are tracked as separate concepts.
+          <span class="info-icon" tabindex="0">i<span class="info-pop">Weighted Average Cost is used for inventory valuation. Supplier purchase-price changes and effective dates are tracked separately and do not directly replace the inventory valuation method.</span></span>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-bottom:0;">
+        <div class="panel-head">
+          <h3>Supplier Order → Inventory Connection
+            <span class="info-icon" tabindex="0">i<span class="info-pop">Receiving a supplier order updates inventory quantities and creates the corresponding inventory history and valuation records according to the system's costing rules.</span></span>
+          </h3>
+          <div class="panel-sub">Simplified illustration of how a received order flows through to inventory</div>
+        </div>
+        <div class="flow-row">
+          <span class="flow-step">Supplier Order</span><span class="flow-arrow">→</span>
+          <span class="flow-step">Receiving</span><span class="flow-arrow">→</span>
+          <span class="flow-step">Inventory Update</span><span class="flow-arrow">→</span>
+          <span class="flow-step">Inventory History</span><span class="flow-arrow">→</span>
+          <span class="flow-step">Inventory Valuation</span>
+        </div>
+      </div>
+
+      </div>
+      <!-- /soTabHistory -->
+
+    </div>
+    <!-- /page-supplier-orders -->
+
   </main>
 </div>
 
@@ -730,7 +1032,7 @@ function colLetter(n){
   while(n>0){ const r=(n-1)%26; s=String.fromCharCode(65+r)+s; n=Math.floor((n-1)/26); }
   return s;
 }
-function buildXlsx({ sheetName, headers, rows, totalLabel, totalValue }){
+function buildXlsx({ sheetName, headers, rows, totalLabel, totalValue, totalCol, colStyles }){
   const contentTypes = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
 <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
@@ -779,7 +1081,7 @@ function buildXlsx({ sheetName, headers, rows, totalLabel, totalValue }){
     r.forEach((val,i)=>{
       const ref = `${colLetter(i+1)}${rIdx}`;
       if(typeof val === "number"){
-        const style = (i===0) ? 0 : (i===1 ? 2 : 1);
+        const style = colStyles ? (colStyles[i] ?? 1) : ((i===0) ? 0 : (i===1 ? 2 : 1));
         c += `<c r="${ref}" s="${style}"><v>${val}</v></c>`;
       } else {
         c += `<c r="${ref}" t="inlineStr"><is><t>${xmlEscape(val)}</t></is></c>`;
@@ -789,14 +1091,15 @@ function buildXlsx({ sheetName, headers, rows, totalLabel, totalValue }){
     rIdx++;
   });
 
-  const totalCells = `<c r="A${rIdx}" t="inlineStr" s="3"><is><t>${xmlEscape(totalLabel)}</t></is></c>` +
-    `<c r="B${rIdx}" s="3"></c><c r="C${rIdx}" s="3"></c>` +
-    `<c r="D${rIdx}" s="4"><v>${totalValue}</v></c>`;
+  const lastCol = totalCol || headers.length;
+  let totalCells = `<c r="A${rIdx}" t="inlineStr" s="3"><is><t>${xmlEscape(totalLabel)}</t></is></c>`;
+  for(let col=2; col<lastCol; col++){ totalCells += `<c r="${colLetter(col)}${rIdx}" s="3"></c>`; }
+  totalCells += `<c r="${colLetter(lastCol)}${rIdx}" s="4"><v>${totalValue}</v></c>`;
   rowsXml += `<row r="${rIdx}">${totalCells}</row>`;
 
   const sheet = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
-<cols><col min="1" max="1" width="42" customWidth="1"/><col min="2" max="4" width="20" customWidth="1"/></cols>
+<cols><col min="1" max="1" width="42" customWidth="1"/><col min="2" max="${headers.length}" width="20" customWidth="1"/></cols>
 <sheetData>${rowsXml}</sheetData>
 </worksheet>`;
 
@@ -1033,6 +1336,350 @@ document.getElementById("chartPdfBtn").onclick = ()=>{
   downloadBlob(blob, `Packaging_Value_Chart_${fromInput.value}_to_${toInput.value}.pdf`);
   flashLabel(btn, "Downloaded");
 };
+
+// ==================================================================
+// Sidebar page switching (Reports <-> Supplier Orders)
+// ==================================================================
+const navReports = document.getElementById("navReports");
+const navSupplierOrders = document.getElementById("navSupplierOrders");
+const pageReports = document.getElementById("page-reports");
+const pageSupplierOrders = document.getElementById("page-supplier-orders");
+const pageTitle = document.getElementById("pageTitle");
+
+function showPage(name){
+  const isReports = name === "reports";
+  pageReports.classList.toggle("active", isReports);
+  pageSupplierOrders.classList.toggle("active", !isReports);
+  navReports.classList.toggle("active", isReports);
+  navSupplierOrders.classList.toggle("active", !isReports);
+  pageTitle.textContent = isReports ? "Reports" : "Supplier Orders";
+  if(!isReports) renderSupplierOrders();
+}
+navReports.addEventListener("click", ()=> showPage("reports"));
+navSupplierOrders.addEventListener("click", ()=> showPage("supplier-orders"));
+
+// ==================================================================
+// Supplier Orders module — entirely separate mock dataset, no
+// connection to the real Warehouse Inventory Management System.
+// ==================================================================
+const soSuppliers = [
+  { name:"Pacific Packaging Solutions",    items:["Packaging Material A","Packaging Material B","Packaging Material C"] },
+  { name:"Southern Industrial Supplies",   items:["Corrugated Boxes – Medium","Corrugated Boxes – Large","Stretch Wrap Film"] },
+  { name:"Australian Warehouse Products",  items:["Pallet Wrap – Heavy Duty","Void Fill Paper","Foam Sheets"] },
+  { name:"Metro Packaging Group",          items:["Mailer Bags – Small","Mailer Bags – Large","Packing Tape 48mm"] },
+];
+
+// Each order line's "price" is the Purchase Price recorded on that order.
+// "prevPrice" is the price it replaces; effectiveDate is set only when the
+// price actually changes, and belongs to the item line, not the order header.
+const soOrders = [
+  {
+    id:"SO-1041", supplier:"Pacific Packaging Solutions", orderDate:"2026-08-01", expected:"2026-08-08",
+    status:"Fully Received",
+    statusHistory:[
+      {status:"Draft", date:"2026-07-28"}, {status:"Submitted", date:"2026-07-29"},
+      {status:"Approved", date:"2026-07-30"}, {status:"Ordered", date:"2026-08-01"},
+      {status:"Partially Received", date:"2026-08-05"}, {status:"Fully Received", date:"2026-08-08"},
+    ],
+    lines:[
+      { item:"Packaging Material A", qtyOrdered:500, qtyReceived:500, price:2.40, prevPrice:2.40, effectiveDate:null },
+      { item:"Packaging Material B", qtyOrdered:300, qtyReceived:300, price:1.85, prevPrice:1.85, effectiveDate:null },
+    ]
+  },
+  {
+    id:"SO-1042", supplier:"Southern Industrial Supplies", orderDate:"2026-08-05", expected:"2026-08-12",
+    status:"In Transit",
+    statusHistory:[
+      {status:"Draft", date:"2026-08-02"}, {status:"Submitted", date:"2026-08-03"},
+      {status:"Approved", date:"2026-08-03"}, {status:"Ordered", date:"2026-08-05"},
+    ],
+    lines:[
+      { item:"Corrugated Boxes – Medium", qtyOrdered:1000, qtyReceived:0, price:3.10, prevPrice:3.10, effectiveDate:null },
+      { item:"Stretch Wrap Film", qtyOrdered:200, qtyReceived:0, price:6.50, prevPrice:6.50, effectiveDate:null },
+    ]
+  },
+  {
+    id:"SO-1043", supplier:"Pacific Packaging Solutions", orderDate:"2026-08-09", expected:"2026-08-20",
+    status:"Partially Received",
+    statusHistory:[
+      {status:"Draft", date:"2026-08-06"}, {status:"Submitted", date:"2026-08-07"},
+      {status:"Approved", date:"2026-08-07"}, {status:"Ordered", date:"2026-08-09"},
+      {status:"Partially Received", date:"2026-08-21"},
+    ],
+    lines:[
+      { item:"Packaging Material A", qtyOrdered:1000, qtyReceived:600, price:2.80, prevPrice:2.40, effectiveDate:"2026-08-20", priorQty:1000 },
+    ]
+  },
+  {
+    id:"SO-1044", supplier:"Metro Packaging Group", orderDate:"2026-08-10", expected:"2026-08-17",
+    status:"Fully Received",
+    statusHistory:[
+      {status:"Draft", date:"2026-08-07"}, {status:"Submitted", date:"2026-08-08"},
+      {status:"Approved", date:"2026-08-08"}, {status:"Ordered", date:"2026-08-10"},
+      {status:"Fully Received", date:"2026-08-17"},
+    ],
+    lines:[
+      { item:"Mailer Bags – Small", qtyOrdered:500, qtyReceived:500, price:0.95, prevPrice:0.95, effectiveDate:null },
+    ]
+  },
+  {
+    id:"SO-1045", supplier:"Australian Warehouse Products", orderDate:"2026-08-12", expected:"2026-08-19",
+    status:"In Transit",
+    statusHistory:[
+      {status:"Draft", date:"2026-08-09"}, {status:"Submitted", date:"2026-08-10"},
+      {status:"Approved", date:"2026-08-11"}, {status:"Ordered", date:"2026-08-12"},
+    ],
+    lines:[
+      { item:"Pallet Wrap – Heavy Duty", qtyOrdered:1000, qtyReceived:0, price:4.20, prevPrice:4.00, effectiveDate:"2026-08-05" },
+    ]
+  },
+  {
+    id:"SO-1046", supplier:"Metro Packaging Group", orderDate:"2026-08-13", expected:"2026-08-20",
+    status:"Partially Received",
+    statusHistory:[
+      {status:"Draft", date:"2026-08-11"}, {status:"Submitted", date:"2026-08-12"},
+      {status:"Approved", date:"2026-08-12"}, {status:"Ordered", date:"2026-08-13"},
+      {status:"Partially Received", date:"2026-08-19"},
+    ],
+    lines:[
+      { item:"Packing Tape 48mm", qtyOrdered:800, qtyReceived:500, price:1.10, prevPrice:1.10, effectiveDate:null },
+    ]
+  },
+];
+
+function soLineRemaining(l){ return l.qtyOrdered - l.qtyReceived; }
+function soLineTotalCost(l){ return l.qtyOrdered * l.price; }
+function soOrderTotalValue(order){ return order.lines.reduce((s,l)=> s + soLineTotalCost(l), 0); }
+
+function statusBadgeHtml(status){
+  const cls = status==="Fully Received" ? "status-fully" : status==="In Transit" ? "status-transit" : "status-partial";
+  return `<span class="status-badge ${cls}">${status}</span>`;
+}
+
+function renderSupplierList(){
+  const el = document.getElementById("supplierList");
+  el.innerHTML = soSuppliers.map(s=>`
+    <div class="supplier-card">
+      <div class="supplier-card-head">
+        <div class="supplier-name-wrap">
+          <span class="supplier-name">${s.name}</span>
+          <span class="supplier-count">${s.items.length} items</span>
+        </div>
+        <svg class="supplier-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+      <div class="supplier-items"><ul>${s.items.map(it=>`<li>${it}</li>`).join("")}</ul></div>
+    </div>
+  `).join("");
+  el.querySelectorAll(".supplier-card-head").forEach(head=>{
+    head.addEventListener("click", ()=> head.closest(".supplier-card").classList.toggle("open"));
+  });
+}
+
+function buildOrderDetailHtml(order){
+  const rows = order.lines.map(l=>{
+    const remaining = soLineRemaining(l);
+    const totalCost = soLineTotalCost(l);
+    const changed = l.prevPrice !== l.price;
+    const tag = changed
+      ? `<span class="price-tag changed">Price Changed</span>`
+      : `<span class="price-tag unchanged">No Price Change</span>`;
+    const eff = l.effectiveDate ? dayLabelFull(l.effectiveDate) : "—";
+    return `
+      <tr>
+        <td>${l.item}</td>
+        <td class="num">${l.qtyOrdered.toLocaleString()}</td>
+        <td class="num">${l.qtyReceived.toLocaleString()}</td>
+        <td class="num">${remaining.toLocaleString()}</td>
+        <td class="num">${fmt(l.price)}${tag}</td>
+        <td class="num">${fmt(totalCost)}</td>
+        <td>${eff}</td>
+      </tr>`;
+  }).join("");
+
+  const partialNote = order.status === "Partially Received"
+    ? `<div class="callout" style="margin-bottom:14px;">Partial receipts can be recorded progressively until the ordered quantity has been fully received.<span class="info-icon" tabindex="0">i<span class="info-pop">Partial receipts can be recorded progressively until the ordered quantity has been fully received.</span></span></div>`
+    : "";
+
+  const historyId = "hist-" + order.id;
+  const historySteps = order.statusHistory.map((s,i)=>{
+    const arrow = i < order.statusHistory.length-1 ? `<span class="status-arrow">→</span>` : "";
+    return `<div class="status-step"><span class="dot"></span><span class="lbl">${s.status}</span><span class="dt">${dayLabelFull(s.date)}</span></div>${arrow}`;
+  }).join("");
+
+  return `
+    ${partialNote}
+    <table class="detail-table">
+      <thead>
+        <tr>
+          <th>Packaging Material Description</th>
+          <th class="num">Qty Ordered</th>
+          <th class="num">Qty Received</th>
+          <th class="num">Qty Remaining</th>
+          <th class="num">Purchase Price</th>
+          <th class="num">Total Cost</th>
+          <th>Effective Date</th>
+        </tr>
+      </thead>
+      <tbody>${rows}</tbody>
+    </table>
+    <button class="status-history-toggle" data-target="${historyId}">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 6l6 6-6 6"/></svg>
+      View Order Status History
+    </button>
+    <div class="status-history" id="${historyId}">
+      <div class="status-steps">${historySteps}</div>
+    </div>
+  `;
+}
+
+function renderOrderTable(){
+  const tbody = document.getElementById("orderTableBody");
+  tbody.innerHTML = "";
+  soOrders.forEach(order=>{
+    const total = soOrderTotalValue(order);
+    const tr = document.createElement("tr");
+    tr.className = "order-row";
+    tr.innerHTML = `
+      <td><span class="order-num"><svg class="order-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 6l6 6-6 6"/></svg>${order.id}</span></td>
+      <td>${order.supplier}</td>
+      <td>${dayLabelFull(order.orderDate)}</td>
+      <td>${dayLabelFull(order.expected)}</td>
+      <td>${statusBadgeHtml(order.status)}</td>
+      <td class="num">${order.lines.length}</td>
+      <td class="num">${fmt(total)}</td>
+    `;
+
+    const detailTr = document.createElement("tr");
+    detailTr.className = "order-detail-row hidden";
+    const detailTd = document.createElement("td");
+    detailTd.colSpan = 7;
+    detailTd.innerHTML = buildOrderDetailHtml(order);
+    detailTr.appendChild(detailTd);
+
+    const historyToggle = detailTd.querySelector(".status-history-toggle");
+    historyToggle.addEventListener("click", (e)=>{
+      e.stopPropagation();
+      document.getElementById(historyToggle.dataset.target).classList.toggle("open");
+    });
+
+    tr.addEventListener("click", ()=>{
+      tr.classList.toggle("open");
+      detailTr.classList.toggle("hidden");
+    });
+
+    tbody.appendChild(tr);
+    tbody.appendChild(detailTr);
+  });
+}
+
+// Weighted Average Cost blends the quantity already on hand (at the previous
+// price) with the quantity just received at the new price. It only reflects
+// reality once a receipt has actually happened — an order that hasn't been
+// received yet has not moved anything into inventory, so WAC is still pending.
+function soLineWac(l){
+  if(l.prevPrice === l.price) return null;
+  if(!l.qtyReceived) return undefined;
+  const priorQty = l.priorQty || 0;
+  const totalQty = priorQty + l.qtyReceived;
+  if(totalQty === 0) return undefined;
+  return (priorQty*l.prevPrice + l.qtyReceived*l.price) / totalQty;
+}
+
+function renderPriceHistory(){
+  const tbody = document.getElementById("priceHistoryBody");
+  const rows = [];
+  soOrders.forEach(order=>{
+    order.lines.forEach(l=> rows.push({ item:l.item, supplier:order.supplier, orderId:order.id, prev:l.prevPrice, next:l.price, eff:l.effectiveDate, wac:soLineWac(l) }));
+  });
+  tbody.innerHTML = rows.map(r=>{
+    const changed = r.prev !== r.next;
+    const tag = changed ? `<span class="price-tag changed">Price Changed</span>` : `<span class="price-tag unchanged">No Price Change</span>`;
+    const eff = r.eff ? dayLabelFull(r.eff) : "—";
+    const wacCell = r.wac === null ? "—"
+      : r.wac === undefined ? `<span style="color:#9aa2ad; font-style:italic;">Pending receipt</span>`
+      : fmt(r.wac);
+    return `
+      <tr>
+        <td>${r.item}</td>
+        <td>${r.supplier}</td>
+        <td>${r.orderId}</td>
+        <td class="num">${fmt(r.prev)}</td>
+        <td class="num">${fmt(r.next)}</td>
+        <td>${eff}</td>
+        <td class="num">${wacCell}</td>
+        <td>${tag}</td>
+      </tr>`;
+  }).join("");
+}
+
+function soFlatRows(){
+  const rows = [];
+  soOrders.forEach(order=>{
+    order.lines.forEach(l=>{
+      rows.push([
+        order.id, order.supplier, dayLabelFull(order.orderDate), dayLabelFull(order.expected), order.status,
+        l.item, l.qtyOrdered, l.qtyReceived, soLineRemaining(l), l.price, +soLineTotalCost(l).toFixed(2),
+        l.effectiveDate ? dayLabelFull(l.effectiveDate) : "—"
+      ]);
+    });
+  });
+  return rows;
+}
+
+function attachSupplierOrderExports(){
+  const headers = ["Order Number","Supplier","Order Date","Expected Delivery","Status","Packaging Material Description","Quantity Ordered","Quantity Received","Quantity Remaining","Purchase Price","Total Cost","Effective Date"];
+
+  document.getElementById("soExportCsvBtn").onclick = ()=>{
+    const rows = soFlatRows();
+    let csv = headers.join(",") + "\n";
+    let grandTotal = 0;
+    rows.forEach(r=>{
+      grandTotal += r[10];
+      csv += r.map(v=> typeof v==="string" ? `"${v.replace(/"/g,'""')}"` : v).join(",") + "\n";
+    });
+    csv += `Total,,,,,,,,,,${grandTotal.toFixed(2)},\n`;
+    const blob = new Blob([csv], {type:"text/csv;charset=utf-8;"});
+    downloadBlob(blob, `Supplier_Order_History_${asOfInput.value}.csv`);
+    flashLabel(document.getElementById("soExportCsvBtn"), "Downloaded");
+  };
+
+  document.getElementById("soExportExcelBtn").onclick = ()=>{
+    const rows = soFlatRows();
+    const grandTotal = rows.reduce((s,r)=> s + r[10], 0);
+    const bytes = buildXlsx({
+      sheetName:"Supplier Order History",
+      headers, rows,
+      totalLabel:"Total", totalValue: grandTotal.toFixed(2), totalCol: 11,
+      colStyles: {6:2, 7:2, 8:2, 9:1, 10:1}
+    });
+    const blob = new Blob([bytes], {type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});
+    downloadBlob(blob, `Supplier_Order_History_${asOfInput.value}.xlsx`);
+    flashLabel(document.getElementById("soExportExcelBtn"), "Downloaded");
+  };
+}
+
+let soRendered = false;
+function renderSupplierOrders(){
+  if(soRendered) return;
+  soRendered = true;
+  renderSupplierList();
+  renderOrderTable();
+  renderPriceHistory();
+  attachSupplierOrderExports();
+}
+
+// ==================================================================
+// Supplier Orders — Suppliers / Orders / Order History tab bar
+// ==================================================================
+document.querySelectorAll(".so-tab").forEach(btn=>{
+  btn.addEventListener("click", ()=>{
+    document.querySelectorAll(".so-tab").forEach(b=> b.classList.toggle("active", b===btn));
+    const target = btn.dataset.tab;
+    document.getElementById("soTabSuppliers").classList.toggle("active", target==="suppliers");
+    document.getElementById("soTabOrders").classList.toggle("active", target==="orders");
+    document.getElementById("soTabHistory").classList.toggle("active", target==="history");
+  });
+});
 </script>
 </body>
 </html>
